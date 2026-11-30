@@ -81,8 +81,8 @@ export type { ConfirmDialogProps } from "./components/atoms/ConfirmDialog";
 export { Popover, PopoverTrigger, PopoverContent, PopoverClose } from "./components/atoms/Popover";
 export type { PopoverProps, PopoverTriggerProps, PopoverContentProps, PopoverAlign, PopoverSide } from "./components/atoms/Popover";
 
-export { Pagination } from "./components/atoms/Pagination";
-export type { PaginationProps } from "./components/atoms/Pagination";
+export { Pagination, getPageItems } from "./components/atoms/Pagination";
+export type { PaginationProps, PageItem } from "./components/atoms/Pagination";
 
 export { PercentageInput } from "./components/atoms/PercentageInput";
 export type { PercentageInputProps } from "./components/atoms/PercentageInput";
