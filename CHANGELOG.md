@@ -1,5 +1,20 @@
 # @arcediano/ux-library
 
+## 0.32.0
+
+### Minor Changes
+
+- `Pagination` rediseñada (petición del humano, 2026-11-30: "mejorar el elemento de paginación, esto debería ser un elemento de la librería UX"; primer uso en el catálogo de `origen-web`, que tenía su propia versión local con todos los números en fila y se desbordaba en móvil).
+
+  - **Móvil (< 640 px)**: `‹  Página X de Y  ›` con botones táctiles de 44 px (los números no caben en 360–390 px).
+  - **Escritorio**: `‹ Anterior  1 … 5 [6] 7 … 12  Siguiente ›`, con la página actual resaltada y `aria-current="page"`; la barra mantiene siempre 7 huecos para que no «baile» al cambiar de página.
+  - **Props nuevas, opcionales y retrocompatibles**: `totalItems` + `pageSize` (+ `itemLabel`) muestran el resumen «Mostrando 25–48 de 125 productos»; `siblingCount` (por defecto 1).
+  - `ariaLabel` para nombrar la navegación cuando hay varias en pantalla («Paginación del catálogo»).
+  - Con una sola página (o ninguna) ya no pinta nada.
+  - Exporta `getPageItems(current, total, siblingCount)` (con tests) para quien necesite la misma lógica.
+  - Textos con tilde («Paginación», «Página anterior/siguiente», «Ir a la página N»). `showPageInfo` ya no pinta el cuadro «1 / 3»: en móvil siempre se ve «Página X de Y» y, con `totalItems`/`pageSize`, el resumen.
+  - Los consumidores actuales (`OrdersList`, `InvoicesList`, `ProducersDirectoryShell` en `origen-web`) mejoran sin tocar su código.
+
 ## 0.31.4
 
 ### Patch Changes
