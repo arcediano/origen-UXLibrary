@@ -69,7 +69,7 @@ describe('useReducedMotion', () => {
 
   test('updates when media query preference changes', async () => {
     let preferReduced = false;
-    let changeListener: null | ((event: MediaQueryListEvent) => void) = null;
+    let changeListener = null as null | ((event: MediaQueryListEvent) => void);
 
     const mockMatchMedia = vi.fn().mockImplementation((query: string) => {
       if (query === '(prefers-reduced-motion: reduce)') {
@@ -151,7 +151,7 @@ describe('useReducedMotion', () => {
 
   test('works with DevTools accessibility pane changes', async () => {
     let preferReduced = false;
-    let changeListener: null | ((event: MediaQueryListEvent) => void) = null;
+    let changeListener = null as null | ((event: MediaQueryListEvent) => void);
 
     const mockMatchMedia = vi.fn().mockImplementation((query: string) => {
       if (query === '(prefers-reduced-motion: reduce)') {
