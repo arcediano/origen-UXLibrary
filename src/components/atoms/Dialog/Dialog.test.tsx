@@ -259,4 +259,76 @@ describe("Dialog", () => {
       expect(footer).toHaveClass("bottom-0");
     });
   });
+
+  describe("botón de cerrar visible con DialogHeader (cabecera fija y opaca)", () => {
+    const zOf = (el: Element) => Number(/(?:^|\s)z-(\d+)(?:\s|$)/.exec(el.className)?.[1] ?? 0);
+
+    it("el botón de cerrar queda por encima de la cabecera fija (antes, la cabecera z-10 lo tapaba)", () => {
+      render(
+        <Dialog open>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Titulo</DialogTitle>
+            </DialogHeader>
+          </DialogContent>
+        </Dialog>
+      );
+      const close = screen.getByRole("button", { name: "Cerrar" });
+      const header = screen.getByText("Titulo").closest("div") as HTMLElement;
+      expect(zOf(header)).toBe(10);
+      expect(zOf(close)).toBeGreaterThan(zOf(header));
+    });
+
+    it("también queda por encima del pie fijo", () => {
+      render(
+        <Dialog open>
+          <DialogContent>
+            <DialogFooter data-testid="footer">x</DialogFooter>
+          </DialogContent>
+        </Dialog>
+      );
+      expect(zOf(screen.getByRole("button", { name: "Cerrar" }))).toBeGreaterThan(zOf(screen.getByTestId("footer")));
+    });
+
+    it("con botón de cerrar marca el panel y la cabecera deja hueco a la derecha; sin botón no", () => {
+      const { rerender } = render(
+        <Dialog open>
+          <DialogContent>
+            <DialogHeader data-testid="header">
+              <DialogTitle>Titulo</DialogTitle>
+            </DialogHeader>
+          </DialogContent>
+        </Dialog>
+      );
+      expect(screen.getByRole("dialog")).toHaveAttribute("data-close-button");
+      expect(screen.getByTestId("header").className).toContain("[[data-close-button]_&]:pr-14");
+
+      rerender(
+        <Dialog open>
+          <DialogContent showCloseButton={false}>
+            <DialogHeader data-testid="header">
+              <DialogTitle>Titulo</DialogTitle>
+            </DialogHeader>
+          </DialogContent>
+        </Dialog>
+      );
+      expect(screen.getByRole("dialog")).not.toHaveAttribute("data-close-button");
+      expect(screen.queryByRole("button", { name: "Cerrar" })).toBeNull();
+    });
+
+    it("la «×» de la cabecera cierra el diálogo", () => {
+      const onOpenChange = vi.fn();
+      render(
+        <Dialog open onOpenChange={onOpenChange}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Titulo</DialogTitle>
+            </DialogHeader>
+          </DialogContent>
+        </Dialog>
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+      expect(onOpenChange).toHaveBeenCalledWith(false);
+    });
+  });
 });

@@ -1,5 +1,14 @@
 # @arcediano/ux-library
 
+## 0.32.1
+
+### Patch Changes
+
+- `Dialog`: el botón de cerrar («×») de `DialogContent` quedaba TAPADO por `DialogHeader` (y por `DialogFooter`) en cualquier diálogo con cabecera. El botón es `absolute` sin capa y `DialogHeader` es `sticky z-10` con fondo opaco, así que se pintaba por encima y el diálogo se quedaba sin «×» visible (en móvil, sin ninguna forma de cerrar salvo botones sueltos del cuerpo). Detectado por el humano en `origen-dashboard` (2026-12-06) y trasladado a todos los diálogos de `origen-dashboard` y `origen-web` con un componente local (`DialogHeaderWithClose`), que ahora ya no es necesario.
+  - El botón de cerrar pasa a `z-20`: queda por encima de la cabecera y del pie fijos.
+  - `DialogContent` marca el panel con `data-close-button` cuando hay botón de cerrar y `DialogHeader` deja `pr-14` (44 px del botón + 12 px de margen) en ese caso, para que un título largo no quede debajo. Con `showCloseButton={false}` no hay marca y la cabecera no cambia.
+  - Sin cambios de API. Quien ya pasa `showCloseButton={false}` y pone su propio botón en la cabecera no nota nada.
+
 ## 0.32.0
 
 ### Minor Changes

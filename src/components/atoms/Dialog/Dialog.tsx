@@ -217,6 +217,8 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
           aria-modal="true"
           aria-labelledby={titleId}
           aria-describedby={descriptionId}
+          // Marca para que DialogHeader deje hueco a la derecha cuando hay botón de cerrar.
+          data-close-button={showCloseButton ? "" : undefined}
           className={cn(
             "relative w-full border border-border bg-surface-alt shadow-2xl",
             "transition-transform duration-300 ease-out",
@@ -255,7 +257,9 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Cerrar"
-              className="absolute right-3 top-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
+              // z-20: por encima de DialogHeader/DialogFooter (sticky, z-10 y opacos). Sin capa, la cabecera
+              // tapaba el botón y los diálogos con DialogHeader se quedaban sin «×» visible.
+              className="absolute right-3 top-3 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
             >
               <X className="h-5 w-5" />
             </button>
@@ -279,6 +283,8 @@ const DialogHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLD
       ref={ref}
       className={cn(
         "sticky top-0 z-10 border-b border-border-subtle bg-surface-alt px-6 pb-3 pt-5",
+        // Deja sitio al botón de cerrar (44 px + 12 px de margen) para que un título largo no quede debajo.
+        "[[data-close-button]_&]:pr-14",
         className
       )}
       {...props}
