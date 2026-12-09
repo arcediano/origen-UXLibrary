@@ -79,7 +79,7 @@ export function SponsoredProducerCard({
         className,
       )}
     >
-      <div className={cn("relative aspect-[4/3] shrink-0 overflow-hidden bg-origen-pastel", wide && "md:aspect-auto md:min-h-[260px] md:w-[45%]")}>
+      <div className={cn("relative aspect-video shrink-0 overflow-hidden bg-origen-pastel", wide && "md:aspect-auto md:min-h-[260px] md:w-[45%]")}>
         {imageUrl ? (
           renderSponsoredImage(renderImage, {
             src: imageUrl,
@@ -96,13 +96,13 @@ export function SponsoredProducerCard({
         </span>
       </div>
 
-      <div className={cn("relative flex flex-1 flex-col gap-3 p-5", wide && "md:justify-center md:p-8")}>
+      <div className={cn("relative flex flex-1 flex-col gap-2 p-4", wide && "md:justify-center md:gap-3 md:p-8")}>
         {logoUrl && (
           <span
             aria-hidden="true"
             className={cn(
-              "relative -mt-11 block h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-surface-alt bg-surface-alt shadow-subtle",
-              wide && "md:mt-0",
+              "relative -mt-9 block h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-surface-alt bg-surface-alt shadow-subtle",
+              wide && "md:mt-0 md:h-14 md:w-14",
             )}
           >
             {renderSponsoredImage(renderImage, { src: logoUrl, sizes: "56px", className: "object-contain p-0.5" })}
@@ -110,7 +110,7 @@ export function SponsoredProducerCard({
         )}
 
         <div className="min-w-0">
-          <h3 className="flex items-center gap-1.5 break-words font-serif text-xl font-bold leading-tight text-origen-bosque">
+          <h3 className={cn("flex items-center gap-1.5 break-words font-serif text-lg font-bold leading-tight text-origen-bosque", wide && "md:text-xl")}>
             {name}
             {verified && (
               <>
@@ -127,7 +127,7 @@ export function SponsoredProducerCard({
           )}
         </div>
 
-        {tagline && <p className="line-clamp-3 font-serif text-base italic leading-snug text-origen-oscuro/80">«{tagline}»</p>}
+        {tagline && <p className="line-clamp-2 font-serif text-sm italic leading-snug text-origen-oscuro/80">«{tagline}»</p>}
 
         <LinkEl
           href={href}
